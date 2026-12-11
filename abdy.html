@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ABDY ศูนย์รวมข้อมูล</title>
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@400;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#FFF8EC;--card:#FFFDF8;--tx:#5b4a42;--mut:#a39284;--b:#CFE8F7;--bd:#8cc4e6;--p:#FAD4DF;--pd:#ee9db6;--ln:#f0e4d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b2622;--card:#38312c;--tx:#f5e9dc;--mut:#b3a392;--b:#3f5a6b;--bd:#7fb8da;--p:#6b4452;--pd:#f1a6bf;--ln:#4a413a}}
+:root[data-theme="dark"]{--bg:#2b2622;--card:#38312c;--tx:#f5e9dc;--mut:#b3a392;--b:#3f5a6b;--bd:#7fb8da;--p:#6b4452;--pd:#f1a6bf;--ln:#4a413a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:auto;background:var(--bg);color:var(--tx);font-family:'Mali','Sarabun',sans-serif;padding-bottom:84px;max-width:640px}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:16px 16px 8px}
+header img,.logo{width:46px;height:46px;border-radius:16px;object-fit:cover;background:var(--p);display:grid;place-items:center;font-size:26px}
+header h1{font-size:20px;margin:0;flex:1;line-height:1.2}header small{color:var(--mut);font-weight:400;font-size:12px;display:block}
+.pill{border:2px dashed var(--ln);background:var(--card);border-radius:20px;padding:6px 12px;cursor:pointer;font-size:13px}.pill.on{background:var(--p);border-color:var(--pd)}
+main{padding:8px 16px}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:24px;padding:14px;margin-bottom:14px;box-shadow:0 4px 0 var(--ln)}
+.card.b{border-color:var(--bd)}.card.p{border-color:var(--pd)}.card h2{font-size:16px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.st{border-radius:22px;padding:12px;text-align:center;border:2px solid var(--ln);background:var(--card)}.st b{display:block;font-size:28px}.st.b{background:var(--b);border-color:var(--bd)}.st.p{background:var(--p);border-color:var(--pd)}
+.seg{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}.seg button{flex:1;border:2px solid var(--ln);background:var(--card);border-radius:16px;padding:8px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--b);border-color:var(--bd);font-weight:700}.seg button.on.p{background:var(--p);border-color:var(--pd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.chip{border-radius:14px;padding:6px 0;text-align:center;font-size:13px;border:2px dashed var(--ln);cursor:pointer;background:transparent;line-height:1.1}
+.chip small{display:block;font-size:9px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
+.chip.used.b{background:var(--b);border:2px solid var(--bd)}.chip.used.p{background:var(--p);border:2px solid var(--pd)}.chip.free{color:var(--mut)}
+.legend{font-size:12px;color:var(--mut);margin-top:8px}
+.zh{border-radius:18px;padding:10px 12px;margin:14px 0 10px;display:flex;align-items:center;gap:8px;font-weight:700}.zh.b{background:var(--b)}.zh.p{background:var(--p)}.zh span{flex:1}
+.ch{display:flex;gap:10px;align-items:center}.ch .i{flex:1;min-width:0}.ch b{display:block}.ch small{color:var(--mut)}
+.inf{font-size:12px;color:var(--mut);margin:8px 0}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:28px;flex:none;overflow:hidden}.av.b{background:var(--b)}.av.p{background:var(--p)}.av img{width:100%;height:100%;object-fit:cover}
+.tag{font-size:11px;border-radius:10px;padding:2px 8px;background:var(--ln);display:inline-block}.tag.b{background:var(--b)}.tag.p{background:var(--p)}
+input,select,textarea{width:100%;border:2px solid var(--ln);background:var(--bg);border-radius:14px;padding:9px 11px;margin:3px 0 9px}
+label{font-size:12px;color:var(--mut)}
+.btn{border:2px solid var(--bd);background:var(--b);border-radius:18px;padding:10px 16px;cursor:pointer;font-weight:600}
+.btn.p{background:var(--p);border-color:var(--pd)}.btn.g{background:transparent;border-color:var(--ln)}.btn.r{background:transparent;border-color:#e58a8a;color:#d46a6a}.btn.s{padding:6px 11px;font-size:12px;border-radius:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:640px;margin:auto;display:flex;background:var(--card);border-top:2px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;z-index:5}
+nav button{flex:1;border:0;background:none;padding:6px 2px;border-radius:16px;font-size:11px;cursor:pointer}nav button span{display:block;font-size:22px}nav button.on{background:var(--b)}
+#m,#d,#L{position:fixed;inset:0;display:none;z-index:9;background:rgba(60,45,35,.45);align-items:flex-end;justify-content:center}
+#m.open,#d.open{display:flex}#d{z-index:20;align-items:center}#d .sheet{border-radius:28px;margin:16px;width:100%;max-width:420px}
+#L{display:flex;z-index:30;background:var(--bg);align-items:center;padding:20px}#L .card{width:100%;max-width:360px;margin:auto;text-align:center}#L .logo{margin:0 auto 8px;width:72px;height:72px;font-size:40px}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:28px 28px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.big{width:96px;height:96px;margin:0 auto 8px;font-size:48px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{text-align:center;color:var(--mut);padding:20px}
+.lr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}.lr>span{flex:1}
+.doc{border:2px dashed var(--ln);border-radius:14px;padding:8px;margin-bottom:8px;font-size:13px}.doc img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;background:var(--bg);border-radius:12px;padding:6px 8px;margin-top:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--card);border:2px solid var(--pd);border-radius:18px;padding:10px 16px;z-index:40;box-shadow:0 4px 0 var(--ln);max-width:90%;text-align:center}
+#P{position:fixed;inset:0;z-index:50;background:#777;overflow:auto;display:none;padding:10px}#P.open{display:block}
+.tb{position:sticky;top:0;display:flex;gap:8px;justify-content:center;padding:6px;z-index:2}
+.a4{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#222;padding:12mm 14mm;font-size:12.5px;line-height:1.5;box-shadow:0 0 8px #0006}
+.a4 h1{font-size:20px;text-align:center;margin:0}.a4 .sub{text-align:center;color:#666;font-size:12px}
+.a4 .ph{width:34mm;height:44mm;border:1px solid #333;display:grid;place-items:center;overflow:hidden;float:right;margin:0 0 6px 10px;font-size:11px;color:#777;text-align:center}.a4 .ph img{width:100%;height:100%;object-fit:cover}
+.a4 table{width:100%;border-collapse:collapse;margin:4px 0}.a4 td,.a4 th{border:1px solid #555;padding:3px 6px;text-align:left;vertical-align:top}.a4 th{background:#f6eedd;width:20%;font-weight:600}
+.a4 h2{font-size:14px;margin:8px 0 2px;background:#cfe8f7;padding:2px 8px;border-radius:6px;color:#222}.a4.p h2{background:#fad4df}
+.a4 .sg{display:flex;justify-content:space-around;margin-top:24px;text-align:center}.a4 .sg div{width:42%}.a4 .sg i{display:block;border-bottom:1px dotted #333;height:30px}
+
+@media print{@page{size:A4;margin:0}html,body{background:#fff!important;padding:0!important}body>*:not(#P){display:none!important}#P{position:static;display:block;padding:0;background:#fff;overflow:visible}.tb{display:none}.a4{box-shadow:none;margin:0;zoom:1;width:210mm;min-height:0}}
+.a4{padding:10mm;font-size:11.5px;line-height:1.35}
+.a4 .fr{border:3px double #333;padding:7mm 9mm;min-height:270mm}
+.a4 .hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:5px}
+.a4 .hd .lg{width:24mm;height:24mm;display:grid;place-items:center;border:1px dashed #aaa;font-size:10px;color:#999;text-align:center;overflow:hidden;border-radius:50%;flex:none}.a4 .hd .lg img{width:100%;height:100%;object-fit:cover}
+.a4 .hd .tt{flex:1;text-align:center}.a4 .hd .tt b{font-size:17px;display:block}.a4 .hd .tt small{font-size:11px;color:#444;display:block}.a4 .hd .tt em{font-style:normal;font-size:19px;font-weight:700;display:block;margin:3px 0}
+.a4 .ph{float:none;margin:0;width:28mm;height:36mm;flex:none}
+.a4 .sec{font-weight:700;margin:7px 0 3px;border-bottom:1px solid #333;font-size:12.5px;padding-bottom:1px}
+.a4 .ln{display:flex;gap:6px;margin:3px 0;align-items:flex-end}.a4 .ln b{font-weight:600;white-space:nowrap}.a4 .ln span{border-bottom:1px dotted #444;min-height:1.5em;padding:0 4px;flex:1}
+.a4 .ck{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px}
+.a4 .sg{display:flex;justify-content:space-around;margin-top:6px;text-align:center}.a4 .sg div{width:44%}.a4 .sg i{display:block;height:24px}
+@media print{.a4{min-height:0}.a4 .fr{min-height:268mm}}
+.a4{width:210mm;height:296mm;padding:8mm;box-sizing:border-box;font-size:12.5px;line-height:1.4;overflow:hidden}
+.a4 .fr{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:6mm 9mm}
+.a4 .hd .tt .t1{font-size:26px;font-weight:700;letter-spacing:1px;line-height:1.2}.a4 .hd .tt b{font-size:18px}
+.a4 .sg i{height:15mm;display:flex;align-items:flex-end;justify-content:center}.a4 .sg i img{max-height:15mm;max-width:90%}
+.tb{flex-wrap:wrap}
+@media print{html,body{max-width:none!important;margin:0!important;width:210mm!important}.a4{min-height:0;height:296mm;margin:0}.a4 .fr{min-height:0}}
+.a4{font-family:'Sarabun','TH Sarabun New',serif;font-size:15px;line-height:1.55;color:#1b1b1b}
+.a4 .fr{padding:7mm 11mm 6mm;border:2px solid #1f3a5f;outline:1px solid #1f3a5f;outline-offset:-6px}
+.a4 .hd{border-bottom:3px double #1f3a5f;padding-bottom:8px}
+.a4 .hd .tt .t1{font-family:'Noto Serif Thai','Sarabun',serif;font-size:30px;color:#1f3a5f;letter-spacing:2px;line-height:1.25}
+.a4 .hd .tt b{font-size:20px}.a4 .hd .tt small{font-size:13px}
+.a4 .sec{background:#eef1f6;border:0;border-left:5px solid #1f3a5f;padding:3px 10px;font-size:15px;margin:0 0 6px;color:#1f3a5f}
+.a4 .ln{margin:6px 0;gap:8px}.a4 .ln b{font-weight:600;color:#333}.a4 .ln span{border-bottom:1px dotted #555;min-height:1.7em;padding:0 6px}
+.a4 .ph{border:1px solid #1f3a5f}
+.a4 .sg3{display:flex;justify-content:space-between;text-align:center;gap:8px;margin-top:6px}.a4 .sg3>div{flex:1}.a4 .sg3 i{display:flex;height:17mm;align-items:flex-end;justify-content:center}.a4 .sg3 i img{max-height:17mm;max-width:90%}
+.a4.cert .fr{border:3px double #7a5c14;outline:1px solid #7a5c14;outline-offset:-7px;padding:8mm 13mm}
+.a4.cert .t1{font-family:'Noto Serif Thai','Sarabun',serif;font-size:34px;color:#7a5c14;letter-spacing:3px;line-height:1.3;margin-top:4px}
+.a4.cert .en{letter-spacing:5px;font-size:12px;color:#7a5c14}.a4.cert .sec{background:#f6efd9;border-left-color:#7a5c14;color:#5c4510}
+.a4 .lg2{width:26mm;height:26mm;margin:0 auto 4px;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:1px dashed #aaa;font-size:10px;color:#999;text-align:center}.a4 .lg2 img{width:100%;height:100%;object-fit:cover}
+.a4 .cname{font-family:'Noto Serif Thai','Sarabun',serif;font-size:27px;font-weight:700;text-align:center;border-bottom:1px dotted #7a5c14;margin:2px 6px 6px;padding-bottom:2px;line-height:1.4}
+.a4 .cinfo{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
+.a4 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.a4 .bx{border:1px solid #7a5c14;border-radius:4px;overflow:hidden}.a4 .bx h4{margin:0;background:#f6efd9;padding:2px 8px;font-size:14px;color:#5c4510}
+.a4 .bx .r{display:flex;justify-content:space-between;gap:6px;padding:2px 8px;font-size:14px;border-top:1px dotted #bbb}.a4 .bx .r span:last-child{min-width:20mm;text-align:center;border-bottom:1px dotted #555;font-weight:600}
+.a4 .seal{width:26mm;height:26mm;flex:none!important;border:1px dashed #999;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#999;text-align:center;align-self:center}
+.tl{display:flex;gap:4px;align-items:center;font-size:12px;background:var(--card);border-radius:12px;padding:2px 8px}.tl select{width:auto;margin:0;padding:4px 6px;font-size:13px}
+html{-webkit-text-size-adjust:100%}
+@media screen and (max-width:820px){.a4{zoom:.88}}@media screen and (max-width:640px){.a4{zoom:.62}}@media screen and (max-width:420px){.a4{zoom:.42}}
+@media (min-width:760px){body{max-width:1080px}nav{max-width:1080px}header,main{padding-left:24px;padding-right:24px}#m{align-items:center}#m .sheet{border-radius:28px;max-width:760px}
+#sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:14px;align-items:start}#sl>.zh,#sl>.empty{grid-column:1/-1}
+#mn.t-rm{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:14px;align-items:start}#mn.t-rm>.seg,#mn.t-rm>.bar{grid-column:1/-1}
+#mn.t-home,#mn.t-set{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}#mn.t-home>.stats,#mn.t-home>.card:first-of-type{grid-column:1/-1}.stats{grid-template-columns:repeat(4,1fr)}}
+@media print{.a4{font-size:15px}}
+.tag.g{background:#d6efd2}.tag.o{background:#eadfd0}.tag.a{background:var(--b)}.tag.w{background:#ffe3b8;color:#6b4a1d}.tag.ok{background:#d6efd2;color:#2f5a2b}
+.srch{font-size:16px;padding:12px 14px;border-radius:18px;margin-bottom:8px}
+.qa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.qa .btn{padding:12px 6px;font-size:13px;line-height:1.4;text-align:center}
+.st{cursor:pointer}
+.sr{cursor:pointer;padding:10px 12px;margin-bottom:10px}
+.tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chev{font-size:24px;color:var(--mut);padding:0 4px}
+.srow2{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;background:var(--card);border:2px solid var(--ln);margin-bottom:6px;cursor:pointer}.srow2 .i{flex:1;min-width:0}.srow2 .i small{display:block;color:var(--mut)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.acts .btn{line-height:1.45;padding:10px 4px;text-align:center}
+.dt{border:2px solid var(--ln);border-radius:18px;background:var(--card);padding:0 12px;margin-bottom:8px}.dt summary{padding:11px 0;font-weight:700;cursor:pointer}.dt[open] summary{border-bottom:1px dashed var(--ln);margin-bottom:6px}.dt>:last-child{margin-bottom:10px}
+.bar.stk{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0 4px;z-index:3}
+.hint{font-size:12px;color:var(--mut);margin:0 0 8px}
+.a4 .ln b.cb{font-weight:400;margin-right:4px}.a4 .ck b.cb{font-weight:400}
+.a4 .ln .nbs{display:flex;gap:2px;flex:none!important;border:0!important;padding:0!important}.a4 .ln .nb{display:inline-block;flex:none;width:5mm;height:6mm;min-height:0;border:1px solid #333!important;padding:0!important;text-align:center;font-size:12px;line-height:6mm}
+.a4 table.pt{margin:2px 0}.a4 table.pt th{width:22%;font-size:12.5px}.a4 table.pt td{height:7mm}
+.a4 .ln.rs{margin:6px 0}
+.a4.app{font-size:13px;line-height:1.35}.a4.app .ln{margin:3px 0;gap:6px}.a4.app .hd{padding-bottom:5px;margin-bottom:4px}.a4.app .hd .tt .t1{font-size:26px;line-height:1.15}.a4.app .hd .tt b{font-size:17px}.a4.app .hd .tt small{font-size:12px}
+.a4.app .sec{font-size:13.5px;padding:1px 10px;margin:0 0 3px}.a4.app .fr{padding:6mm 10mm 5mm}.a4.app table.pt th,.a4.app table.pt td{padding:1px 6px;font-size:12.5px}.a4.app table.pt td{height:6.5mm}
+.a4.app .sg3 i{height:13mm}.a4.app .sg3 i img{max-height:13mm}
+@media print{.a4.app{font-size:13px}}
+
+</style></head><body>
+<div id="L"></div><header id="hd"></header><main id="mn"></main><nav id="nv"></nav>
+<div id="m"><div class="sheet" id="sh"></div></div><div id="d"><div class="sheet" id="ds"></div></div><div id="P"></div>
+<script>
+/* ใช้ Firebase โปรเจกต์เดียวกับแอพเช็คงาน ABDIA (ล็อกอินร่วมกัน) */
+window.firebaseConfig={apiKey:"AIzaSyCblpBZgDIT-G8rKxbvbXh0ZMARICxvtt8",authDomain:"abdia-check.firebaseapp.com",projectId:"abdia-check",storageBucket:"abdia-check.firebasestorage.app",messagingSenderId:"840227540368",appId:"1:840227540368:web:627856c56e94227c03f715"};
+window.FBMODE=true;
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,collection,setDoc,getDoc,getDocs,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp(window.firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+const snapD=s=>({exists:s.exists(),data:()=>s.data()}),P=p=>p.split('/');
+window.fbDB={
+  doc:p=>{const r=doc(db,...P(p));return{set:d=>setDoc(r,d),delete:()=>deleteDoc(r),get:async()=>snapD(await getDoc(r)),onSnapshot:(cb,er)=>onSnapshot(r,s=>cb(snapD(s)),er)}},
+  collection:p=>{const r=collection(db,...P(p));return{get:async()=>{const q=await getDocs(r);return{docs:q.docs.map(d=>({id:d.id,data:()=>d.data()}))}},onSnapshot:(cb,er)=>onSnapshot(r,s=>cb({docs:s.docs.map(d=>({data:()=>d.data()}))}),er)}}};
+/* ตรวจสิทธิ์จริงจากทะเบียนสมาชิก: เข้าได้เฉพาะ role = admin (ข้อมูลฝั่งฐานข้อมูลก็ล็อกด้วยกฎความปลอดภัยอีกชั้น) */
+onAuthStateChanged(auth,async u=>{
+  if(!u){window.onAbdyAuth&&window.onAbdyAuth(null,'');return}
+  let role='';try{const m=await getDoc(doc(db,'members',u.uid));role=m.exists()?(m.data().role||''):''}catch(e){}
+  window.onAbdyAuth&&window.onAbdyAuth(u,role)});
+</script>
+<script>
+const EM={b:'🐰',p:'🐱'};
+const DH=[['ห้อง 1','อุสตาสอะห์หมัด'],['ห้อง 2','อุสตาสฟารุก'],['ห้อง 3','อุสตาดะฮฺฟาติมะฮฺ'],['ห้อง 4','อุสตาสอับดุลเลาะฮ์'],['ห้อง 5','อุสตาดะฮฺซาฮีรา'],['ห้อง 6','อุสตาสอีบรอฮีม'],['ห้อง 7','อุสตาดะฮฺมัยมูนะฮฺ']];
+const DR=[['ปี 1','อาจารย์มูฮัมหมัด'],['ปี 2','อาจารย์นูรฮูดา'],['ปี 3','อาจารย์อับดุลรอฮมาน'],['ปี 4 ห้อง 4/1','อาจารย์ฟาติฮะฮ์'],['ปี 4 ห้อง 4/2','อาจารย์ซูไฮรา'],['ปี 5','อาจารย์อิสมาอิล']];
+let S={students:[],hifz:DH.map(([n,t])=>({n,t})),reg:DR.map(([n,t])=>({n,t})),logo:'',ph:''};
+let admin=false,tab='home',zone='b',q='',smode='act',rf='all',DB=null,AS=null,last={},lastF={},metaLast='',ready=0,cur={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>typeof n=='number'?String(n).padStart(2,'0'):String(n);
+const ord=s=>typeof s.id=='number'?s.id:1000+(parseInt(String(s.id).slice(1))||0);
+const pid=v=>{v=String(v).trim().toUpperCase();return /^E\d+$/.test(v)?'E'+v.slice(1).padStart(2,'0'):/^\d+$/.test(v)?+v:NaN};
+const nextEm=(u)=>{let n=121;while(u?u.has(String(n)):byId(n))n++;return n};
+const zf=s=>s.z||(s.id>=111?'p':'b');
+const act=()=>S.students.filter(s=>!s.out);
+const byId=i=>act().find(s=>s.id==i);
+const sid=x=>S.students.find(s=>s.sid==x);
+const la=s=>(s.ah||[]).slice(-1)[0]||{};
+const emp=t=>`<div class="empty">🌷 ${t}</div>`;
+function span(d,e){if(!d)return'-';const a=new Date(d),n=e?new Date(e):new Date();let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth();if(n.getDate()<a.getDate())m--;if(m<0)return'-';return m<12?m+' เดือน':Math.floor(m/12)+' ปี '+m%12+' เดือน'}
+/* storage */
+/* ไม่เก็บข้อมูลนักเรียนไว้ในเครื่อง (ข้อมูลอ่อนไหว) ใช้ฐานข้อมูลกลางอย่างเดียว */
+async function load(){return null}
+function idbSave(){}
+const strip=s=>{const o=JSON.parse(JSON.stringify(s));for(const k of['d1','d2'])if(o[k])o[k]={name:o[k].name,url:o[k].url||null,sub:!o[k].url};return o};
+async function sync(){if(!DB||!ready)return;const keep=new Set();
+for(const s of S.students){keep.add(s.sid);const o=strip(s),j=JSON.stringify(o);if(last[s.sid]!==j){last[s.sid]=j;await DB.doc('abdy_students/'+s.sid).set(o)}
+for(const k of['d1','d2']){const d=s[k];if(d&&d.data){const key=s.sid+k+d.name+d.data.length;if(!lastF[key]){lastF[key]=1;await DB.doc('abdy_files/'+s.sid+'_'+k).set({name:d.name,data:d.data})}}}}
+for(const id in last)if(!keep.has(id)){delete last[id];await DB.doc('abdy_students/'+id).delete();for(const k of['d1','d2'])try{await DB.doc('abdy_files/'+id+'_'+k).delete()}catch(e){}}
+const m=JSON.stringify({hifz:S.hifz,reg:S.reg,logo:S.logo||'',ph:S.ph||'',sn:S.sn||'',sa:S.sa||'',rg:S.rg||'',sigs:S.sigs||null,si1:S.si1==null?null:S.si1,si2:S.si2==null?null:S.si2,sel:S.sel||null});if(m!==metaLast){metaLast=m;await DB.doc('abdy_meta/settings').set(JSON.parse(m))}}
+async function save(){idbSave();try{await sync()}catch(e){say('ซิงค์คลาวด์ไม่สำเร็จ (สิทธิ์ไม่พอหรือออฟไลน์)')}}
+async function loadFiles(s){if(!DB)return;for(const k of['d1','d2'])if(s[k]&&s[k].sub&&!s[k].data){try{const r=await DB.doc('abdy_files/'+s.sid+'_'+k).get();if(r.exists)s[k]={...s[k],data:r.data().data}}catch(e){}}}
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('abdy:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function checkPw(p){return S.ph?(await sha(p))===S.ph:p==='2027'}
+function readFile(f,img){return new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!img||!f.type.startsWith('image/'))return res(r.result);const i=new Image();i.onload=()=>{const k=Math.min(1,(img==='png'?256:480)/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(img==='png'?c.toDataURL('image/webp',.9):c.toDataURL('image/jpeg',.82))};i.src=r.result};r.readAsDataURL(f)})}
+async function dl(name,x){try{if(window.claude){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:typeof x=='string'?await(await fetch(x)).blob():x});return}}}catch(e){}const u=typeof x=='string'?x:URL.createObjectURL(x),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+/* ui helpers */
+function say(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+window.alert=say;
+function dlg(h){$('#ds').innerHTML=h;$('#d').classList.add('open')}
+function ask(msg){return new Promise(r=>{window._r=v=>{$('#d').classList.remove('open');r(v)};dlg(`<p style="font-size:16px">${esc(msg)}</p><div class="bar"><button class="btn p" onclick="_r(true)">ตกลง</button><button class="btn g" onclick="_r(false)">ยกเลิก</button></div>`)})}
+function fm(title,fs){return new Promise(r=>{window._r=v=>{$('#d').classList.remove('open');r(v)};window._s=()=>{const o={};fs.forEach((f,i)=>o[f.k]=$('#fm'+i).value);_r(o)};dlg(`<h2>${title}</h2>`+fs.map((f,i)=>`<label>${esc(f.l)}</label><input id="fm${i}" type="${f.t||'text'}" value="${esc(f.v||'')}" onkeydown="if(event.key=='Enter')_s()">`).join('')+`<div class="bar"><button class="btn p" onclick="_s()">ตกลง</button><button class="btn g" onclick="_r(null)">ยกเลิก</button></div>`);setTimeout(()=>{const e=$('#fm0');e&&e.focus()},60)})}
+function openM(h){$('#sh').innerHTML=h;$('#m').classList.add('open')}
+function closeM(){$('#m').classList.remove('open')}
+$('#m').onclick=e=>{if(e.target.id=='m')closeM()};
+async function gate(fn){if(!admin)return say('เฉพาะผู้ดูแลระบบ');fn()}
+/* auth */
+function vL(m){$('#L').innerHTML=`<div class="card"><div class="logo">${S.logo?`<img src="${S.logo}" alt="" style="width:100%;height:100%;object-fit:cover">`:'🌙'}</div><h1 style="margin:4px 0">ABDY</h1><p style="margin:0 0 12px;color:var(--mut)">ศูนย์รวมข้อมูล</p><p>${m||'กำลังตรวจสอบสิทธิ์…'}</p></div>`}
+async function toggleAdmin(){}
+/* render */
+const stTag=s=>s.grad?'<span class="tag g">🎓 จบแล้ว</span>':s.out?'<span class="tag o">ย้ายออก</span>':'<span class="tag a">กำลังศึกษา</span>';
+const docMiss=s=>CK.filter(([k])=>!s[k]).length;
+let dq='',fh='',fc='',rsub='reg';
+function render(){
+ $('#hd').innerHTML=`${S.logo?`<img src="${S.logo}" alt="" onclick="tab='set';render()">`:`<div class="logo" onclick="tab='set';render()">🌙</div>`}<h1>ABDY<small>ศูนย์รวมข้อมูล · ${DB?'🔥 เชื่อมต่อแล้ว':'⏳ กำลังเชื่อมต่อ'}</small></h1><span class="pill on">🔓 ผู้ดูแล</span>`;
+ $('#nv').innerHTML=[['home','🏠','หน้าหลัก'],['stu','🧒','นักเรียน'],['rm','🏫','ห้องเรียน'],['doc','🖨️','เอกสาร'],['set','⚙️','ตั้งค่า']].map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ $('#mn').className='t-'+tab;$('#mn').innerHTML={home:vHome,stu:vStu,rm:vRooms,doc:vDoc,set:vSet}[tab]();
+}
+function av(s,c=''){const z=zf(s);return `<div class="av ${z} ${c}">${s.photo?`<img src="${s.photo}" alt="">`:EM[z]}</div>`}
+function vHomeOld(){
+ const a=act(),bs=a.filter(s=>zf(s)=='b').length;const [lo,hi]=zone=='b'?[1,110]:[111,120];let g='';
+ for(let i=lo;i<=hi;i++){const s=byId(i);g+=s?`<button class="chip used ${zone}" onclick="openDetail('${s.sid}')">${pad(i)}<small>${esc((s.name||'').split(' ')[0])}</small></button>`:`<button class="chip free" onclick="gate(()=>openForm(null,${i},'${zone}'))">${pad(i)}<small>ว่าง</small></button>`}
+ const free=(hi-lo+1)-a.filter(s=>zf(s)==zone&&s.id>=lo&&s.id<=hi).length;
+ const hr=S.hifz.map(r=>`<div class="lr"><span>🕌 ฮาฟิส ${esc(r.n)}<br><small>ครู: ${esc(r.t)||'ยังไม่กำหนด'}</small></span><span class="tag b">${a.filter(s=>s.hr==r.n).length} คน</span></div>`).join('');
+ const rr=S.reg.map(r=>`<div class="lr"><span>📚 ${esc(r.n)}<br><small>ครูประจำชั้น: ${esc(r.t)||'ยังไม่กำหนด'}</small></span><span class="tag p">${a.filter(s=>s.cl==r.n).length} คน</span></div>`).join('');
+ return `<div class="stats"><div class="st"><b>${a.length}</b>นักเรียนทั้งหมด</div><div class="st"><b>${S.students.length-a.length}</b>ย้ายออก/พ้นสภาพ</div><div class="st b"><b>${bs}</b>ฮาฟิส (ชาย)</div><div class="st p"><b>${a.length-bs}</b>ฮาฟีเซาะฮฺ (หญิง)</div></div>
+ <div class="card"><h2>🔢 ตรวจสอบรหัสประจำตัวว่าง</h2><div class="seg"><button class="${zone=='b'?'on':''}" onclick="zone='b';render()">ฮาฟิส 01–110</button><button class="p ${zone=='p'?'on':''}" onclick="zone='p';render()">ฮาฟีเซาะฮฺ 111–120</button></div><div class="grid">${g}</div><div class="legend">ว่าง ${free} · สีทึบ = ใช้แล้ว · เส้นประ = ว่าง (แตะเพื่อลงทะเบียน)</div><div style="margin-top:10px"><b>🚨 รหัสฉุกเฉิน</b> <small style="color:var(--mut)">(ต่อจากรหัสปกติ เริ่มที่ 121 เมื่อรหัสไม่พอ)</small><div class="grid" style="margin-top:6px">${act().filter(s=>(typeof s.id=='string'||s.id>120)&&zf(s)==zone).map(s=>`<button class="chip used ${zone}" onclick="openDetail('${s.sid}')">${s.id}<small>${esc((s.name||'').split(' ')[0])}</small></button>`).join('')}</div>${admin?`<button class="btn s p" style="margin-top:8px" onclick="openForm(null,nextEm(),'${zone}')">➕ เพิ่มรหัสฉุกเฉิน (ถัดไป ${nextEm()})</button>`:''}</div></div>
+ <div class="card"><h2>🏫 ห้องสามัญ (${S.reg.length})</h2>${rr}</div><div class="card"><h2>🕌 ห้องฮาฟิส (${S.hifz.length})</h2>${hr}</div>`}
+function srow(s){return `<div class="srow2" onclick="openDetail('${s.sid}')">${av(s)}<div class="i"><b>${esc(s.name)}</b><small>ID ${pad(s.id)} · ${esc(s.cl)||'-'} · ${esc(s.hr)||'-'}</small></div>${stTag(s)}</div>`}
+function homeSearch(v){const t=v.trim().toLowerCase(),e=$('#hs');if(!t){e.innerHTML='';return}const l=S.students.filter(s=>[s.name,s.isl,s.id,s.nid].join(' ').toLowerCase().includes(t)).slice(0,8);e.innerHTML=l.map(srow).join('')||emp('ไม่พบชื่อนี้')}
+function vHome(){
+ const a=act(),bs=a.filter(s=>zf(s)=='b').length,gr=S.students.filter(s=>s.grad).length;
+ const miss=a.map(s=>({s,m:docMiss(s),p:!s.photo,n:!s.nid})).filter(x=>x.m||x.p||x.n);
+ const todo=miss.length?`<div class="card"><h2>📌 ข้อมูลที่ยังไม่ครบ (${miss.length} คน)</h2>${miss.slice(0,6).map(x=>`<div class="lr" style="cursor:pointer" onclick="openDetail('${x.s.sid}')"><span><b>${esc(x.s.name)}</b><br><small style="color:var(--mut)">${[x.p?'ไม่มีรูป':'',x.n?'ไม่มีเลขบัตร':'',x.m?'เอกสารขาด '+x.m+' รายการ':''].filter(Boolean).join(' · ')}</small></span><span class="chev">›</span></div>`).join('')}${miss.length>6?`<small style="color:var(--mut)">และอีก ${miss.length-6} คน (ดูที่แท็บนักเรียน)</small>`:''}</div>`:(a.length?'<div class="card">✅ ข้อมูลนักเรียนทุกคนครบถ้วน</div>':'');
+ const old=vHomeOld().replace(/<div class="stats">[\s\S]*?<\/div><\/div>\s*(?=<div class="card">)/,'');
+ return `<input id="hq" class="srch" placeholder="🔍 ค้นหานักเรียน ชื่อ / ชื่ออิสลาม / รหัส" oninput="homeSearch(this.value)"><div id="hs"></div>
+ ${admin?`<div class="qa"><button class="btn p" onclick="openForm()">➕<br>ลงทะเบียนใหม่</button><button class="btn" onclick="importMain()">🔗<br>ดึงจากแอพเช็คงาน</button><button class="btn" onclick="tab='doc';render()">🖨️<br>ออกเอกสาร</button></div>`:''}
+ <div class="stats"><div class="st" onclick="smode='act';tab='stu';render()"><b>${a.length}</b>กำลังศึกษา</div><div class="st" onclick="smode='grad';tab='stu';render()"><b>${gr}</b>🎓 จบแล้ว</div><div class="st b"><b>${bs}</b>ฮาฟิส (ชาย)</div><div class="st p"><b>${a.length-bs}</b>ฮาฟีเซาะฮฺ (หญิง)</div></div>${todo}${old}`}
+function card(s){const z=zf(s),m=docMiss(s);
+ return `<div class="card sr ${z}" onclick="openDetail('${s.sid}')"><div class="ch">${av(s)}<div class="i"><b>${esc(s.name)}</b><small>${esc(s.isl)}</small><div class="tgs"><span class="tag ${z}">${s.out?'เดิม ':''}ID ${pad(s.id)}</span>${s.hr&&!s.out?`<span class="tag">🕌 ${esc(s.hr)}</span>`:''}${s.cl&&!s.out?`<span class="tag">📚 ${esc(s.cl)}</span>`:''}${s.out?stTag(s):(m?`<span class="tag w">เอกสารขาด ${m}</span>`:'<span class="tag ok">เอกสารครบ</span>')}</div></div><span class="chev">›</span></div></div>`}
+function stuList(){const t=q.toLowerCase(),f=s=>(!t||[s.name,s.isl,s.id,s.nid].join(' ').toLowerCase().includes(t))&&(!fh||s.hr==fh)&&(!fc||s.cl==fc);
+ if(smode=='grad')return S.students.filter(s=>s.grad&&f(s)).map(card).join('')||emp('ยังไม่มีนักเรียนที่จบการศึกษา');
+ if(smode=='out')return S.students.filter(s=>s.out&&!s.grad&&f(s)).map(card).join('')||emp('ไม่มีรายชื่อย้ายออก');
+ return ['b','p'].map(z=>{const l=act().filter(s=>zf(s)==z&&f(s)).sort((a,b)=>ord(a)-ord(b));return `<div class="zh ${z}"><span>${z=='b'?'🐰 โซนฮาฟิส (ชาย 01-110)':'🐱 โซนฮาฟีเซาะฮฺ (หญิง 111-120)'}</span><b>${l.length} คน</b>${admin?`<button class="btn s ${z=='p'?'p':''}" onclick="openForm(null,null,'${z}')">➕</button>`:''}</div>`+(l.map(card).join('')||emp('ยังไม่มีนักเรียน'))}).join('')}
+function vStu(){const g=S.students.filter(s=>s.grad).length,o=S.students.filter(s=>s.out&&!s.grad).length;
+ return `<input placeholder="🔍 ค้นหา ชื่อ / ชื่ออิสลาม / รหัส / เลขบัตร" value="${esc(q)}" oninput="q=this.value;$('#sl').innerHTML=stuList()">
+ <div class="seg"><button class="${smode=='act'?'on':''}" onclick="smode='act';render()">👦 เรียนอยู่ (${act().length})</button><button class="${smode=='grad'?'on':''}" onclick="smode='grad';render()">🎓 จบแล้ว (${g})</button><button class="${smode=='out'?'on':''}" onclick="smode='out';render()">📦 ย้ายออก (${o})</button></div>
+ ${smode=='act'?`<div class="two"><select onchange="fh=this.value;render()"><option value="">🕌 ทุกห้องฮาฟิส</option>${S.hifz.map(r=>`<option ${fh==r.n?'selected':''}>${esc(r.n)}</option>`).join('')}</select><select onchange="fc=this.value;render()"><option value="">📚 ทุกชั้นสามัญ</option>${S.reg.map(r=>`<option ${fc==r.n?'selected':''}>${esc(r.n)}</option>`).join('')}</select></div>`:''}
+ ${admin?`<div class="bar" style="margin:0 0 10px"><button class="btn p" onclick="openForm()">➕ ลงทะเบียนนักเรียนใหม่</button><button class="btn" onclick="importMain()">🔗 ดึงจากแอพเช็คงาน</button><label class="btn s" style="cursor:pointer">📥 Excel หลายคน<input type="file" accept=".xlsx,.xls,.csv" hidden onchange="impX(this.files[0]);this.value=&quot;&quot;"></label><button class="btn s g" onclick="tpl()">⬇️ แม่แบบ Excel</button></div>`:''}<div id="sl">${stuList()}</div>`}
+function vRooms(){return `<div class="seg"><button class="${rsub=='reg'?'on':''}" onclick="rsub='reg';render()">📚 ห้องสามัญ</button><button class="p ${rsub=='hz'?'on':''}" onclick="rsub='hz';render()">🕌 ห้องฮาฟิส</button></div>`+(rsub=='reg'?vReg():vHz())}
+function docList(){const t=dq.trim().toLowerCase(),l=S.students.filter(s=>!t||[s.name,s.isl,s.id,s.nid].join(' ').toLowerCase().includes(t)).sort((a,b)=>(a.out?1:0)-(b.out?1:0)||ord(a)-ord(b));
+ return l.map(s=>`<div class="card sr" style="cursor:default"><div class="ch" onclick="openDetail('${s.sid}')" style="cursor:pointer">${av(s)}<div class="i"><b>${esc(s.name)}</b><small>ID ${pad(s.id)} · ${esc(s.cl)||'-'}</small></div>${stTag(s)}</div><div class="bar"><button class="btn s" onclick="printForm('${s.sid}')">📄 ใบสมัคร</button><button class="btn s p" onclick="printDoc('${s.sid}')">${s.grad?'🎓 ใบวุฒิ':'📜 ใบรับรอง'}</button></div></div>`).join('')||emp('ไม่พบรายชื่อ')}
+function vDoc(){return `<div class="card"><h2>🖨️ ออกเอกสาร</h2><p class="hint">เลือกนักเรียนแล้วกดเอกสารที่ต้องการ ระบบเลือกชนิดให้เอง: ยังเรียนอยู่ = ใบรับรอง · จบแล้ว = ใบวุฒิ (ตั้งสถานะที่หน้าประวัติของนักเรียน)</p><input placeholder="🔍 ค้นหานักเรียน" value="${esc(dq)}" oninput="dq=this.value;$('#dl').innerHTML=docList()" style="margin-bottom:0"></div><div id="dl">${docList()}</div>`}
+function printDoc(id){sid(id).grad?printCert(id):printStatus(id)}
+function roomHead(kind){return admin?`<div class="bar" style="margin-bottom:10px"><button class="btn s" onclick="addRoom('${kind}')">➕ เพิ่มห้อง</button><button class="btn s p" onclick="tch('${kind}')">👩‍🏫 ตั้งชื่อครู</button></div>`:''}
+function vReg(){const rooms=S.reg.filter(r=>rf=='all'||r.n==rf);
+ return `<div class="seg"><button class="${rf=='all'?'on':''}" onclick="rf='all';render()">ทั้งหมด</button>${S.reg.map(r=>`<button class="${rf==r.n?'on':''}" onclick="rf='${esc(r.n)}';render()">${esc(r.n)}</button>`).join('')}</div>${roomHead('reg')}`+rooms.map(r=>{const l=act().filter(s=>s.cl==r.n).sort((a,b)=>ord(a)-ord(b));
+ return `<div class="card b"><h2>📚 ${esc(r.n)} <span class="tag b">${l.length} คน</span><br><small style="font-weight:400;color:var(--mut)">ครูประจำชั้น: ${esc(r.t)||'ยังไม่กำหนด'}</small></h2>`+(l.map(s=>{const a=la(s);return `<div class="lr" style="display:block"><div class="ch"><span class="tag ${zf(s)}">${pad(s.id)}</span><b style="flex:1">${esc(s.name)}</b><button class="btn s g" onclick="openDetail('${s.sid}')">ประวัติ</button><button class="btn s" onclick="gate(()=>openAy('${s.sid}','r'))">แก้ไขคะแนน</button></div><div class="sc"><span>เกรดสามัญ T1=<b>${a.r1||'-'}</b> T2=<b>${a.r2||'-'}</b></span><span>อังกฤษ T1=<b>${a.g1||'-'}</b> T2=<b>${a.g2||'-'}</b></span></div></div>`}).join('')||emp('ไม่มีนักเรียนในชั้นนี้'))+'</div>'}).join('')}
+function vHz(){return roomHead('hifz')+S.hifz.map(r=>{const l=act().filter(s=>s.hr==r.n).sort((a,b)=>ord(a)-ord(b));
+ return `<div class="card p"><h2>🕌 ฮาฟิส ${esc(r.n)} <span class="tag p">${l.length} คน</span><br><small style="font-weight:400;color:var(--mut)">ครูผู้สอน: ${esc(r.t)||'ยังไม่กำหนด'}</small></h2>`+(l.map(s=>{const a=la(s);return `<div class="lr" style="display:block"><div class="ch"><span class="tag ${zf(s)}">${pad(s.id)}</span><b style="flex:1">${esc(s.name)}</b><button class="btn s g" onclick="openDetail('${s.sid}')">ประวัติ</button><button class="btn s p" onclick="gate(()=>openAy('${s.sid}','h'))">Assessment</button></div><div class="sc"><span style="grid-column:1/3">📖 ท่องจำล่าสุด (${esc(a.y)||'-'}): <b>${esc(a.e2||a.e1)||'-'}</b></span></div></div>`}).join('')||emp('ไม่มีนักเรียนในห้องนี้'))+'</div>'}).join('')}
+function vSet(){
+ if(!admin)return '<div class="empty">🔒 เฉพาะผู้ดูแลระบบ</div>';
+ return `<div class="card"><h2>🏫 ข้อมูลหัวใบสมัคร</h2><label>ชื่อโรงเรียน</label><input value="${esc(S.sn||DEFSN)}" onchange="S.sn=this.value;save()"><label>ที่อยู่ / เบอร์โทรโรงเรียน</label><input value="${esc(S.sa)}" onchange="S.sa=this.value;save()"></div>${sgCard()}<div class="card"><h2>🖼️ โลโก้สถาบัน (ใช้ในแอปและใบสมัคร)</h2>${S.logo?`<img src="${S.logo}" alt="" style="width:72px;height:72px;border-radius:20px;object-fit:cover;display:block;margin-bottom:8px">`:''}<input type="file" accept="image/*" onchange="setLogo(this.files[0])">${S.logo?'<button class="btn g s" onclick="S.logo=\'\';save();render()">ลบโลโก้</button>':''}</div>
+ <div class="card"><h2>💾 ข้อมูล</h2><div class="bar"><button class="btn g" onclick="backup()">สำรอง/กู้คืน</button><button class="btn r" onclick="resetAll()">ล้างข้อมูล</button></div></div>`}
+async function setLogo(f){if(!f)return;S.logo=await readFile(f,'png');await save();render();say('เปลี่ยนโลโก้แล้ว ✨')}
+async function chPw(){const c=$('#pc').value,n=$('#pn').value,f=$('#pf').value;if(!await checkPw(c))return say('รหัสผ่านปัจจุบันไม่ถูกต้อง');if(n.length<4)return say('รหัสใหม่ต้องมีอย่างน้อย 4 ตัว');if(n!==f)return say('รหัสใหม่ไม่ตรงกัน');S.ph=await sha(n);await save();render();say('เปลี่ยนรหัสผ่านแล้ว 🔑')}
+async function resetAll(){if(await ask('ล้างข้อมูลนักเรียนทั้งหมด (รวมในคลาวด์)?')){S.students=[];await save();render()}}
+function backup(){openM(`<h2>💾 สำรอง / กู้คืน</h2><textarea id="bk" rows="8">${esc(JSON.stringify(S))}</textarea><div class="bar"><button class="btn" onclick="$('#bk').select();document.execCommand('copy')">คัดลอก</button><button class="btn p" onclick="try{S=JSON.parse($('#bk').value);save();closeM();render()}catch(e){say('ข้อมูลไม่ถูกต้อง')}">กู้คืน</button></div>`)}
+function sample(){const A=(y,e1,b1,e2,b2,r1,r2,g1,g2)=>({y,e1,b1,e2,b2,r1,r2,g1,g2});
+ [['01','b','ฟารุก อับดุลเลาะฮ์','มูฮัมหมัด ฟารุก','2010-05-12','ห้อง 1','ปี 3',[A('พ.ศ. 2568','10 ยุซ','ตั้งใจดี','18 ยุซ','รับผิดชอบ','3.75','3.80','85','88')]],[2,'b','ซูไฮล์ บินฮะซัน','ซูไฮล์','2011-08-20','ห้อง 2','ปี 2',[A('พ.ศ. 2569','5 ยุซ','ดี','12 ยุซ','พัฒนาเร็ว','3.25','3.50','78','82')]],[111,'p','ฟาติมะฮ์ ดอเลาะ','ฟาติมะฮ์','2009-02-14','ห้อง 1','ปี 4 ห้อง 4/1',[A('พ.ศ. 2568','12 ยุซ','เรียบร้อย','20 ยุซ','ดีเยี่ยม','3.80','3.85','92','94')]]].forEach((x,i)=>{if(!byId(+x[0]))S.students.push({sid:'s'+Date.now()+i,id:+x[0],z:x[1],name:x[2],isl:x[3],dob:x[4],enroll:'2023-05-01',hr:x[5],cl:x[6],ah:x[7]})});save();render();say('โหลดตัวอย่างแล้ว')}
+/* rooms */
+async function addRoom(k){const r=await fm(k=='hifz'?'➕ เพิ่มห้องฮาฟิส':'➕ เพิ่มห้องสามัญ',[{k:'n',l:'ชื่อห้อง',v:k=='hifz'?'ห้อง '+(S.hifz.length+1):'ปี '+(S.reg.length+1)},{k:'t',l:'ชื่อครูประจำห้อง (ไม่บังคับ)'}]);if(r&&r.n.trim()){if(!S[k].some(x=>x.n==r.n.trim()))S[k].push({n:r.n.trim(),t:r.t});save();render()}}
+async function tch(k){const r=await fm('👩‍🏫 ตั้งชื่อครู',S[k].map((x,i)=>({k:i,l:x.n,v:x.t})));if(r){S[k].forEach((x,i)=>x.t=r[i]);save();render()}}
+/* detail */
+async function openDetail(id){const s=sid(id);await loadFiles(s);const z=zf(s);
+ const d=(k,v)=>v?`<div class="lr"><span style="color:var(--mut);white-space:nowrap;flex:none">${k}</span><b style="font-weight:600;text-align:right">${esc(v)}</b></div>`:'';
+ const doc=f=>{if(!f)return'';const u=f.url||f.data||'',im=/^data:image/.test(u)||/\.(jpe?g|png|gif|webp)$/i.test(f.name);return `<div class="doc">📎 ${esc(f.name)}${f.url&&!im?` <a href="${f.url}" target="_blank" rel="noopener">เปิดไฟล์</a>`:''}${im&&u?`<img src="${u}" alt="">`:''}</div>`};
+ const ah=(s.ah||[]).map(a=>`<div class="doc"><b>📅 ${esc(a.y)}</b><br>🕌 ครั้ง 1: ${esc(a.e1)||'-'} (${esc(a.b1)||'-'})<br>🕌 ครั้ง 2: ${esc(a.e2)||'-'} (${esc(a.b2)||'-'})<br>📚 สามัญ T1 ${esc(a.r1)||'-'} · T2 ${esc(a.r2)||'-'}<br>🔤 อังกฤษ T1 ${esc(a.g1)||'-'} · T2 ${esc(a.g2)||'-'}</div>`).join('')||emp('ยังไม่มีประวัติการประเมิน');
+ const nck=CK.filter(([k])=>s[k]).length;
+ const ckh=CK.map(([k,l])=>`<label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin:3px 0"><input type="checkbox" style="width:auto;margin:0" ${s[k]?'checked':''} ${admin?'':'disabled'} onchange="tk('${s.sid}','${k}',this.checked)">${l}</label>`).join('');
+ const sec=(t,b,o)=>`<details class="dt" ${o?'open':''}><summary>${t}</summary>${b}</details>`;
+ const A=s.sid;
+ openM(`${av(s,'big')}${s.photo?`<div style="text-align:center"><button class="btn s g" onclick="dl('ABDY-${pad(s.id)}-${esc(s.name).replace(/\s+/g,'_')}.jpg',sid('${A}').photo)">💾 บันทึกรูปนักเรียน</button></div>`:''}<h2 style="text-align:center;margin:4px">${esc(s.name)}</h2><p style="text-align:center;margin:0 0 6px"><span class="tag ${z}">${z=='b'?'ฮาฟิส':'ฮาฟีเซาะฮฺ'} · รหัส ${pad(s.id)}</span> ${stTag(s)}</p>
+ <div class="acts"><button class="btn" onclick="printForm('${A}')">📄<br>ใบสมัคร</button><button class="btn p" onclick="printDoc('${A}')">${s.grad?'🎓<br>ใบวุฒิ':'📜<br>ใบรับรอง'}</button>${admin?`<button class="btn" onclick="openForm('${A}')">✏️<br>แก้ไขข้อมูล</button>`:''}</div>
+ ${sec('👤 ข้อมูลนักเรียน',d('ชื่ออิสลาม',s.isl)+d('เลขบัตรประชาชน',s.nid)+d('วันเกิด',s.dob&&s.dob+' (อายุ '+span(s.dob)+')')+d('สถานที่เกิด',s.bplace)+d('หมู่เลือด',s.blood)+d('ที่อยู่',s.addr)+d('โรคประจำตัว',s.dis)+d('แพ้ยา/อาหาร',s.alg),1)}
+ ${sec('👪 ผู้ปกครอง',d('บิดา',[s.fa,s.fao,s.fat].filter(Boolean).join(' · '))+d('มารดา',[s.mo,s.moo,s.mot].filter(Boolean).join(' · '))+d('ผู้ปกครอง',[s.gn,s.grl].filter(Boolean).join(' · '))+d('ติดต่อฉุกเฉิน',s.gt),1)}
+ ${sec('🏫 การเรียน',d('ห้องฮาฟิส',s.hr)+d('ข้อมูลฮาฟิส',s.hz)+d('ชั้นสามัญ',s.cl)+d('ข้อมูลสามัญ',s.gen)+d('ย้ายมาจาก',[s.prevSch,s.prevGrade].filter(Boolean).join(' · '))+d('วันที่สมัคร',s.appDate)+d('วันเข้าศึกษา',s.enroll&&s.enroll+' (เรียนมา '+span(s.enroll,s.grad&&s.cert&&s.cert.gdate||null)+')'),0)}
+ ${sec(`✅ เอกสารหลักฐาน (${nck}/${CK.length})`,ckh,nck<CK.length)}
+ ${sec('📎 เอกสารแนบ',doc(s.d1)+doc(s.d2)+(!s.d1&&!s.d2?'<small style="color:var(--mut)">ยังไม่มีไฟล์</small>':''))}
+ ${sec('📋 ประวัติการประเมิน',ah)}
+ <div class="bar stk">${admin?(s.grad?`<button class="btn" onclick="openCert('${A}')">📝 ข้อมูลใบวุฒิ</button>`:`<button class="btn" onclick="openRc('${A}')">📝 ข้อมูลใบรับรอง</button>`):''}${admin&&!s.out?`<button class="btn" onclick="gradStu('${A}')">🎓 บันทึกว่าจบ</button><button class="btn r" onclick="moveOut('${A}')">ย้ายออก</button>`:''}${admin&&s.out?`<button class="btn" onclick="unOut('${A}')">↩︎ คืนเป็นกำลังศึกษา</button><button class="btn r" onclick="delS('${A}')">ลบถาวร</button>`:''}<button class="btn g" onclick="closeM()">ปิด</button></div>`)}
+async function gradStu(id){const s=sid(id);if(!await ask('บันทึกว่า '+s.name+' สำเร็จการศึกษา? (รหัสประจำตัวจะว่างให้ใช้ใหม่ และเอกสารจะเป็นใบวุฒิ)'))return;s.grad=1;s.out=1;if(!s.cert)s.cert={course:'หลักสูตรตะหฺฟีซุลกุรอาน',idate:new Date().toISOString().slice(0,10),gdate:new Date().toISOString().slice(0,10),res:'ดี'};await save();closeM();render();openCert(id)}
+async function unOut(id){const s=sid(id),d=byId(s.id);if(d&&d.sid!=s.sid)return say('รหัส '+pad(s.id)+' ถูกใช้โดย '+d.name+' แล้ว กดแก้ไขเพื่อเปลี่ยนรหัสก่อน');s.out=0;s.grad=0;await save();closeM();render();say('คืนสถานะกำลังศึกษาแล้ว')}
+async function moveOut(id){if(!await ask('ย้ายออก? รหัสประจำตัวจะว่างให้ใช้ใหม่'))return;const s=sid(id);s.out=1;save();closeM();render()}
+async function delS(id){if(await ask('ลบถาวร?')){S.students=S.students.filter(x=>x.sid!=id);save();closeM();render()}}
+/* form */
+async function openForm(id,n,z){if(id)await loadFiles(sid(id));
+ cur=id?JSON.parse(JSON.stringify(sid(id))):{sid:'s'+Date.now(),id:n||'',z:z||(n>=111?'p':'b'),ah:[{y:'พ.ศ. 2569'}],nat:'ไทย',rel:'อิสลาม',appDate:new Date().toISOString().slice(0,10)};cur.ah=cur.ah||[];renderForm(!!id)}
+function renderForm(edit){
+ const f=(k,l,t='text')=>`<label>${l}</label><input name="${k}" type="${t}" value="${esc(cur[k])}">`;
+ const opt=(a,v)=>`<option value="">-</option>`+a.map(r=>`<option ${v==r.n?'selected':''}>${esc(r.n)}</option>`).join('');
+ const AK=[['e1','ท่องจำ ครั้ง 1'],['b1','พฤติกรรม ครั้ง 1'],['e2','ท่องจำ ครั้ง 2'],['b2','พฤติกรรม ครั้ง 2'],['r1','สามัญ เทอม 1'],['r2','สามัญ เทอม 2'],['g1','อังกฤษ เทอม 1'],['g2','อังกฤษ เทอม 2']];
+ const ahh=cur.ah.map((a,i)=>`<div class="card"><b>📅 ${esc(a.y)}</b> <button class="btn r s" onclick="collect();cur.ah.splice(${i},1);renderForm(${edit})">ลบ</button><div class="two" style="margin-top:6px">${AK.map(k=>`<div><label>${k[1]}</label><input data-i="${i}" data-k="${k[0]}" value="${esc(a[k[0]])}"></div>`).join('')}</div></div>`).join('');
+ const sec=(t,b,o)=>`<details class="dt" ${o?'open':''}><summary>${t}</summary>${b}</details>`;
+ const stv=cur.grad?'g':cur.out?'o':'a';
+ openM(`<h2>${edit?'✏️ แก้ไขข้อมูล':'➕ ลงทะเบียนใหม่'}</h2><div style="text-align:center">${av(cur,'big')}</div><label>รูปถ่ายนักเรียน</label><input type="file" accept="image/*" onchange="pick('photo',this.files[0])">${cur.photo?'<button class="btn r s" onclick="cur.photo=\'\';collect();renderForm('+edit+')">ลบรูป</button>':''}
+ ${sec('👤 ข้อมูลนักเรียน',`<div class="two"><div><label>โซน (เพศ)</label><select name="z"><option value="b" ${cur.z=='b'?'selected':''}>ฮาฟิส (ชาย 01-110)</option><option value="p" ${cur.z=='p'?'selected':''}>ฮาฟีเซาะฮฺ (หญิง 111-120)</option></select></div><div>${f('id','รหัสประจำตัว *')}</div></div><div id="idf" class="legend"></div>
+ ${f('name','ชื่อ-นามสกุล *')}${f('isl','ชื่ออิสลาม')}<div class="two"><div>${f('dob','วันเกิด','date')}</div><div>${f('bplace','สถานที่เกิด')}</div><div>${f('nid','เลขบัตรประชาชน')}</div><div>${f('blood','หมู่เลือด')}</div><div>${f('nat','สัญชาติ')}</div><div>${f('rel','ศาสนา')}</div></div>
+ <label>สถานภาพ</label><select name="st"><option value="a" ${stv=='a'?'selected':''}>กำลังศึกษา</option><option value="g" ${stv=='g'?'selected':''}>🎓 สำเร็จการศึกษา (ใช้ใบวุฒิ)</option><option value="o" ${stv=='o'?'selected':''}>ย้ายออก / พ้นสภาพ</option></select>`,1)}
+ ${sec('🏫 การเรียน',`<div class="two"><div><label>ห้องฮาฟิส</label><select name="hr">${opt(S.hifz,cur.hr)}</select></div><div><label>ชั้นสามัญ</label><select name="cl">${opt(S.reg,cur.cl)}</select></div><div>${f('enroll','วันเริ่มศึกษา','date')}</div><div>${f('appDate','วันที่สมัคร','date')}</div><div>${f('prevSch','ย้ายมาจากโรงเรียน (ถ้ามี)')}</div><div>${f('prevGrade','ชั้นเดิม')}</div><div>${f('gen','ข้อมูลห้องสามัญ')}</div><div>${f('hz','ข้อมูลห้องฮาฟิส')}</div></div>`,1)}
+ ${sec('🏠 ที่อยู่ และสุขภาพ',`<label>ที่อยู่ปัจจุบัน</label><textarea name="addr" rows="2">${esc(cur.addr)}</textarea>${f('dis','โรคประจำตัว')}${f('alg','ประวัติแพ้ยา/อาหาร')}`,0)}
+ ${sec('👪 ผู้ปกครอง',`<div class="two"><div>${f('fa','ชื่อบิดา')}</div><div>${f('fao','อาชีพบิดา')}</div><div>${f('fat','เบอร์บิดา','tel')}</div><div></div><div>${f('mo','ชื่อมารดา')}</div><div>${f('moo','อาชีพมารดา')}</div><div>${f('mot','เบอร์มารดา','tel')}</div><div></div><div>${f('gn','ผู้ปกครอง (ถ้าไม่ใช่บิดา/มารดา)')}</div><div>${f('grl','เกี่ยวข้องเป็น')}</div></div>${f('gt','เบอร์ติดต่อฉุกเฉิน','tel')}`,0)}
+ ${sec('✅ เอกสารหลักฐาน',`<label>ติ๊กถ้าได้รับครบแล้ว</label>${CK.map(([k,l])=>`<label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin:4px 0"><input type="checkbox" name="${k}" ${cur[k]?'checked':''} style="width:auto;margin:0">${l}</label>`).join('')}<label>ไฟล์สำเนา 1 ${cur.d1?'📎 '+esc(cur.d1.name):''}</label><input type="file" onchange="pick('d1',this.files[0])"><label>ไฟล์สำเนา 2 ${cur.d2?'📎 '+esc(cur.d2.name):''}</label><input type="file" onchange="pick('d2',this.files[0])">`,0)}
+ ${sec('📋 ประเมิน และผลการเรียน',ahh+`<button class="btn s" onclick="addYear(${edit})">📅 เพิ่มปีการศึกษา</button>`,0)}
+ <div class="bar stk"><button class="btn p" onclick="submitF()">💾 บันทึก</button><button class="btn g" onclick="closeM()">ยกเลิก</button></div>`);
+ $('#sh [name=id]').oninput=chkId;chkId()}
+function chkId(){const raw=$('#sh [name=id]').value,e=$('#idf');if(!raw)return e.textContent='';const v=pid(raw),d=isNaN(v)?0:byId(v);e.textContent=isNaN(v)?'⚠️ ใส่เลขรหัส เช่น 15 หรือ 121':d&&d.sid!=cur.sid?'⛔ รหัสนี้ถูกใช้โดย '+d.name:(typeof v=='string'||(v>=1&&v<=120)?'✅ รหัสว่าง ใช้ได้':v>120?'🚨 รหัสฉุกเฉิน (นอกช่วง 1-120) ใช้ได้':'⚠️ รหัสต้องเป็นเลข 1 ขึ้นไป')}
+function collect(){document.querySelectorAll('#sh [name]').forEach(e=>cur[e.name]=e.type=='checkbox'?e.checked:e.value);document.querySelectorAll('#sh [data-i]').forEach(e=>cur.ah[e.dataset.i][e.dataset.k]=e.value)}
+async function addYear(edit){collect();const r=await fm('📅 เพิ่มปีการศึกษา',[{k:'y',l:'ปีการศึกษา',v:'พ.ศ. '+(2569+cur.ah.length)}]);if(r&&r.y){cur.ah.push({y:r.y});renderForm(edit)}}
+async function pick(k,f){if(!f)return;if(f.size>6e6)return say('ไฟล์ใหญ่เกิน 6MB');collect();
+ if(k=='photo'){cur.photo=await readFile(f,true)}
+ else{let done=0;if(AS){try{const r=await AS.upload(f);cur[k]={name:f.name,url:r.url};done=1}catch(e){}}
+  if(!done){const data=await readFile(f,true);if(data.length>700000)return say('ไฟล์ใหญ่เกินไป (ไม่เกินประมาณ 500 KB)');cur[k]={name:f.name,data}}say('แนบไฟล์แล้ว: '+f.name)}
+ renderForm(S.students.some(x=>x.sid==cur.sid))}
+function submitF(){collect();const c=cur;c.id=pid(c.id);if(!(typeof c.id=='string'||c.id>=1))return say('รหัสต้องเป็นเลข 1 ขึ้นไป (121 ขึ้นไปคือรหัสฉุกเฉิน)');if(!c.name)return say('กรุณาใส่ชื่อ');
+ c.grad=c.st=='g'?1:0;c.out=c.st=='o'||c.grad?1:0;delete c.st;if(!c.out){const d=byId(c.id);if(d&&d.sid!=c.sid)return say('รหัสนี้ถูกใช้แล้ว')}
+ if(c.grad&&!c.cert)c.cert={course:'หลักสูตรตะหฺฟีซุลกุรอาน',idate:new Date().toISOString().slice(0,10),gdate:new Date().toISOString().slice(0,10),res:'ดี'};
+ const i=S.students.findIndex(x=>x.sid==c.sid);if(i>=0)S.students[i]=c;else S.students.push(c);save();closeM();render();say('บันทึกสำเร็จ 🎉')}
+/* assessments */
+const CK=[['c1','สำเนาบัตรประชาชนนักเรียน'],['c2','สำเนาทะเบียนบ้านนักเรียน'],['c3','สำเนาสูติบัตร'],['c4','รูปถ่าย 1.5 นิ้ว'],['c5','สำเนาบัตรประชาชนผู้ปกครอง'],['c6','ใบแสดงผลการเรียน / ปพ.1'],['c7','ใบย้ายสถานศึกษา / หนังสือรับรอง']];
+const AF={h:[['e1','ท่องจำ ครั้ง 1 (ยุซ)'],['b1','พฤติกรรม ครั้ง 1'],['e2','ท่องจำ ครั้ง 2 (ยุซ)'],['b2','พฤติกรรม ครั้ง 2']],r:[['r1','เกรดสามัญ เทอม 1'],['r2','เกรดสามัญ เทอม 2'],['g1','คะแนนอังกฤษ เทอม 1'],['g2','คะแนนอังกฤษ เทอม 2']]};
+function openAy(id,m,i){const s=sid(id);if(!s.ah||!s.ah.length)s.ah=[{y:'พ.ศ. 2569'}];i=i==null?s.ah.length-1:+i;const a=s.ah[i];
+ openM(`<h2>${m=='h'?'🌟 Hafiz Annual Assessment':'📝 แก้ไขคะแนนสามัญ & อังกฤษ'}</h2><p><b>${esc(s.name)}</b> · ID ${pad(s.id)}</p><label>ปีการศึกษา</label><select onchange="openAy('${id}','${m}',this.value)">${s.ah.map((x,j)=>`<option value="${j}" ${j==i?'selected':''}>${esc(x.y)}</option>`).join('')}</select>
+ ${AF[m].map(k=>`<label>${k[1]}</label><input id="ay_${k[0]}" value="${esc(a[k[0]])}">`).join('')}
+ <div class="bar"><button class="btn p" onclick="saveAy('${id}','${m}',${i})">💾 บันทึก</button><button class="btn" onclick="newYear('${id}','${m}')">📅 เพิ่มปีใหม่</button><button class="btn g" onclick="closeM()">ปิด</button></div>`)}
+function saveAy(id,m,i){const s=sid(id);AF[m].forEach(k=>s.ah[i][k[0]]=$('#ay_'+k[0]).value);save();closeM();render();say('บันทึกแล้ว 🎉')}
+async function newYear(id,m){const s=sid(id),r=await fm('📅 เพิ่มปีการศึกษา',[{k:'y',l:'ปีการศึกษา',v:'พ.ศ. '+(2569+s.ah.length)}]);if(r&&r.y){s.ah.push({y:r.y});save();openAy(id,m)}}
+/* excel import */
+const XK=['id','z','name','isl','nid','dob','enroll','addr','dis','alg','fa','fat','mo','mot','hr','cl','prevSch','appDate'];
+const XH={id:['รหัส','รหัสประจำตัว','id'],z:['โซน','เพศ','zone'],name:['ชื่อ-นามสกุล','ชื่อนามสกุล','ชื่อ','name'],isl:['ชื่ออิสลาม'],nid:['เลขบัตรประชาชน','เลขบัตร'],dob:['วันเกิด'],enroll:['วันเริ่มศึกษา','วันเข้าศึกษา'],addr:['ที่อยู่'],dis:['โรคประจำตัว'],alg:['แพ้ยา/อาหาร','แพ้ยา','การแพ้'],fa:['ชื่อบิดา'],fat:['เบอร์บิดา'],mo:['ชื่อมารดา'],mot:['เบอร์มารดา'],hr:['ห้องฮาฟิส'],cl:['ชั้นสามัญ'],prevSch:['ย้ายมาจากโรงเรียน','โรงเรียนเดิม'],appDate:['วันที่สมัคร']};
+function nd(v){if(v===''||v==null)return'';if(typeof v=='number')return new Date(Math.round((v-25569)*864e5)).toISOString().slice(0,10);v=String(v).trim();let m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/),y,o,d;if(m){d=+m[1];o=+m[2];y=+m[3]}else{m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(!m)return'';y=+m[1];o=+m[2];d=+m[3]}if(y>2400)y-=543;return y+'-'+pad(o)+'-'+pad(d)}
+function tpl(){if(!window.XLSX)return say('โหลดตัวสร้าง Excel ไม่สำเร็จ');const ws=XLSX.utils.aoa_to_sheet([XK.map(k=>XH[k][0]),['01','ชาย','ฟารุก อับดุลเลาะฮ์','มูฮัมหมัด ฟารุก','1949900123456','2010-05-12','2024-05-01','123 หมู่ 4 ต.ปะตง','ไม่มี','ไม่มี','อับดุลเลาะฮ์','0812345678','ซารีฮะฮ์','0898765432','ห้อง 1','ปี 3','โรงเรียนบ้านตัวอย่าง','2024-05-01']]),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'students');dl('แม่แบบนำเข้านักเรียน.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/octet-stream'}))}
+async function impX(f){if(!f)return;if(!window.XLSX)return say('โหลดตัวอ่าน Excel ไม่สำเร็จ (ต้องมีอินเทอร์เน็ต)');
+ let rows;try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}catch(e){return say('อ่านไฟล์ไม่ได้')}
+ const pk=(r,k)=>{for(const a of XH[k]){const key=Object.keys(r).find(x=>x.trim().toLowerCase()==a.toLowerCase());if(key!==undefined)return r[key]}return''};
+ const ok=[],bad=[],used=new Set(act().map(s=>String(s.id)));
+ rows.forEach((r,i)=>{if(!Object.values(r).some(v=>v!==''))return;const n=i+2,name=String(pk(r,'name')).trim();if(!name)return bad.push('แถว '+n+' ไม่มีชื่อ');
+  const zs=String(pk(r,'z'));let z=/หญิง|ฮาฟีเซาะ|^p$|^f/i.test(zs)?'p':/ชาย|ฮาฟิส|^b$|^m/i.test(zs)?'b':'',id=pk(r,'id');id=id===''?'':pid(id);
+  if(id===''){z=z||'b';const[lo,hi]=z=='b'?[1,110]:[111,120];for(let k=lo;k<=hi;k++)if(!used.has(String(k))){id=k;break}if(id==='')id=nextEm(used)}
+  else if(typeof id=='number'&&isNaN(id)||id!==id)return bad.push('แถว '+n+' รหัสไม่ถูกต้อง');
+  else if(typeof id=='number'&&id<1)return bad.push('แถว '+n+' รหัสไม่ถูกต้อง');
+  else if(used.has(String(id)))return bad.push('แถว '+n+' รหัส '+id+' ซ้ำ');
+  else z=z||(id>=111&&id<=120?'p':'b');
+  used.add(String(id));const g=k=>String(pk(r,k)).trim();
+  ok.push({sid:'s'+Date.now()+'_'+i,id,z,name,isl:g('isl'),nid:g('nid'),dob:nd(pk(r,'dob')),enroll:nd(pk(r,'enroll')),addr:g('addr'),dis:g('dis'),alg:g('alg'),fa:g('fa'),fat:g('fat'),mo:g('mo'),mot:g('mot'),hr:g('hr'),cl:g('cl'),prevSch:g('prevSch'),appDate:nd(pk(r,'appDate')),nat:'ไทย',rel:'อิสลาม',ah:[]})});
+ if(!ok.length)return say('ไม่พบข้อมูลที่นำเข้าได้'+(bad.length?' ('+bad[0]+')':''));
+ if(!await ask('พร้อมนำเข้า '+ok.length+' คน'+(bad.length?' · ข้าม '+bad.length+' แถว ('+bad.slice(0,4).join(', ')+')':'')+' ดำเนินการ?'))return;
+ ok.forEach(s=>{if(s.hr&&!S.hifz.some(r=>r.n==s.hr))S.hifz.push({n:s.hr,t:''});if(s.cl&&!S.reg.some(r=>r.n==s.cl))S.reg.push({n:s.cl,t:''})});
+ S.students.push(...ok);await save();render();say('นำเข้า '+ok.length+' คนแล้ว 🎉')}
+/* application form */
+const thd=d=>d?new Date(d).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'';
+const DEFSN='สถาบันศึกษาอัลอับดียะฮฺตะหฺฟิซศึกษา';
+let _pk='app';
+const CS=[['การท่องจำอัลกุรอาน',[['juz','จำนวนยุซที่ท่องจำได้'],['hs','คะแนนการท่องจำ'],['tj','ตัจญ์วีด']]],['สรุปผลการเรียน',[['gpa','เกรดเฉลี่ยสะสม (GPA)'],['bh','ความประพฤติ'],['att','เวลาเรียน (%)']]],['วิชาศาสนา',[['ak','อะกีดะฮฺ'],['fq','ฟิกฮฺ'],['ts','ตัฟซีร / หะดีษ'],['ar','ภาษาอาหรับ']]],['วิชาสามัญ',[['th','ภาษาไทย'],['ma','คณิตศาสตร์'],['sc','วิทยาศาสตร์'],['so','สังคมศึกษา'],['en','ภาษาอังกฤษ']]]];
+function sigs(){if(!S.sigs)S.sigs=[{n:S.rg||'',p:'ผู้รับสมัคร',sig:S.sg||''},{n:'',p:'ผู้อำนวยการ',sig:S.dg||''}];return S.sigs}
+function si(n){const a=sigs();let v=(S.sel||{})[_pk+n];if(v==null){if(_pk=='app')v=S['si'+n]!=null?S['si'+n]:(n==1?0:Math.min(1,a.length-1));else v=n==1?a.length-1:-1}return v<0||!a[v]?null:a[v]}
+function _pr(){_pk=='cert'?printCert(_pf):_pk=='rc'?printStatus(_pf):printForm(_pf)}
+async function upBrand(k,f){if(!f)return;S[k]=await readFile(f,'png');await save();if($('#P').classList.contains('open'))_pr();else render();say('บันทึกแล้ว ✨')}
+async function upSig(i,f){if(!f)return;sigs()[i].sig=await readFile(f,'png');await save();render();say('บันทึกลายเซ็นแล้ว ✍️')}
+function addSig(){sigs().push({n:'',p:'',sig:''});save();render()}
+function delSig(i){sigs().splice(i,1);['si1','si2'].forEach(k=>{if(S[k]>=S.sigs.length)S[k]=null});S.sel=S.sel||{};for(const k in S.sel){if(S.sel[k]===i)delete S.sel[k];else if(S.sel[k]>i)S.sel[k]--}save();render()}
+function tk(id,k,v){sid(id)[k]=v;save()}
+function sgCard(){return `<div class="card"><h2>✍️ ผู้ลงนาม (ชื่อ · ตำแหน่ง · ลายเซ็น)</h2><p style="font-size:12px;color:var(--mut);margin:0 0 8px">เพิ่มได้หลายคน แล้วเลือกผู้ลงนามในหน้าพิมพ์ใบสมัคร / ใบวุฒิ (แนะนำลายเซ็น PNG พื้นใส)</p>${sigs().map((x,i)=>`<div class="card" style="box-shadow:none"><label>ชื่อ</label><input value="${esc(x.n)}" onchange="S.sigs[${i}].n=this.value;save()"><label>ตำแหน่ง</label><input value="${esc(x.p)}" placeholder="เช่น ผู้อำนวยการ" onchange="S.sigs[${i}].p=this.value;save()">${x.sig?`<img src="${x.sig}" alt="" style="height:44px;display:block;background:#fff;border-radius:8px;padding:2px;margin:4px 0">`:''}<label>ไฟล์ลายเซ็น</label><input type="file" accept="image/*" onchange="upSig(${i},this.files[0])"><button class="btn r s" onclick="delSig(${i})">ลบผู้ลงนามนี้</button></div>`).join('')}<button class="btn s" onclick="addSig()">➕ เพิ่มผู้ลงนาม</button></div>`}
+function selSig(n){const a=sigs(),x=si(n),c=x?a.indexOf(x):-1;return `<select onchange="(S.sel=S.sel||{})[_pk+${n}]=+this.value;save();_pr()"><option value="-1" ${c<0?'selected':''}>— ไม่ใช้ —</option>${a.map((x,i)=>`<option value="${i}" ${i==c?'selected':''}>${esc(x.n||'(ไม่มีชื่อ)')} · ${esc(x.p)}</option>`).join('')}</select>`}
+const tbar=()=>`<div class="tb"><button class="btn p" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>${admin?`<label class="tl">ผู้ลงนาม 1 ${selSig(1)}</label><label class="tl">ผู้ลงนาม 2 ${selSig(2)}</label><label class="btn s g" style="cursor:pointer;background:var(--card)">🖼️ โลโก้<input type="file" accept="image/*" hidden onchange="upBrand('logo',this.files[0])"></label>${_pk=='cert'?'<button class="btn s" onclick="openCert(_pf)">✏️ แก้ไขข้อมูลใบวุฒิ</button>':_pk=='rc'?'<button class="btn s" onclick="openRc(_pf)">✏️ แก้ไขข้อมูลใบรับรอง</button>':''}`:''}<button class="btn g" style="background:var(--card)" onclick="$('#P').classList.remove('open')">ปิด</button></div>`;
+const DOTS='........ / ........ / ............';
+async function printForm(id){_pk='app';window._pf=id;const s=sid(id);await loadFiles(s);const z=zf(s),H=x=>esc(x)||'&nbsp;';
+ const L=(...a)=>`<div class="ln">${a.map(([l,v,f])=>`<b>${l}</b><span style="flex:${f||1}">${H(v)}</span>`).join('')}</div>`;
+ const yr=s.appDate?new Date(s.appDate).getFullYear()+543:'........';
+ const box=(on,t)=>`<b class="cb">${on?'☑':'☐'} ${t}</b>`;
+ const nid=String(s.nid||'').replace(/\D/g,'').padEnd(13,' ').slice(0,13).split('').map(c=>`<span class="nb">${c.trim()||'&nbsp;'}</span>`).join('');
+ const sb=(n,lb,dt)=>{const x=si(n);return x?`<div><i>${x.sig?`<img src="${x.sig}" alt="">`:''}</i>( ${H(x.n)} )<br><b>${esc(x.p)||lb}</b><br>วันที่ ${dt}</div>`:'<div></div>'};
+ const par=(r,n,o,t)=>`<tr><th>${r}</th><td>${H(n)}</td><td>${H(o)}</td><td>${H(t)}</td></tr>`;
+ closeM();$('#P').innerHTML=tbar()+`<div class="a4 app ${z}"><div class="fr">
+ <div class="hd"><div class="lg">${S.logo?`<img src="${S.logo}" alt="">`:'โลโก้<br>สถาบัน'}</div><div class="tt"><div class="t1">ใบสมัครเข้าเรียน</div><b>${H(S.sn||DEFSN)}</b><small>${esc(S.sa)}</small><small>ปีการศึกษา พ.ศ. ${yr}</small></div><div class="ph">${s.photo?`<img src="${s.photo}" alt="">`:'ติดรูปถ่าย<br>ขนาด 1.5 นิ้ว'}</div></div>
+ ${L(['เลขที่ใบสมัคร',pad(s.id),1],['วันที่สมัคร',thd(s.appDate),2])}
+ <div><div class="sec">ข้อมูลนักเรียน</div>${L(['ชื่อ-นามสกุล',s.name,3],['ชื่ออิสลาม',s.isl,2])}
+ <div class="ln"><b>เพศ</b>${box(z=='b','ชาย')}${box(z=='p','หญิง')}<b style="margin-left:8px">เลขประจำตัวประชาชน</b><span class="nbs">${nid}</span></div>
+ ${L(['วันเกิด',thd(s.dob),3],['อายุ',s.dob?span(s.dob):'',2],['สถานที่เกิด',s.bplace,3])}${L(['สัญชาติ',s.nat],['ศาสนา',s.rel],['หมู่เลือด',s.blood])}${L(['ที่อยู่ปัจจุบัน',s.addr])}${L(['โรคประจำตัว',s.dis],['ประวัติแพ้ยา/อาหาร',s.alg])}</div>
+ <div><div class="sec">การศึกษา</div>${L(['สมัครเข้าศึกษาชั้นสามัญ',s.cl,2],['ห้องฮาฟิส',s.hr,1])}${L(['ย้ายมาจากโรงเรียน',s.prevSch,3],['ชั้นเดิม',s.prevGrade,1])}</div>
+ <div><div class="sec">ข้อมูลผู้ปกครอง</div><table class="pt"><tr><th></th><th>ชื่อ-นามสกุล</th><th>อาชีพ</th><th>โทรศัพท์</th></tr>${par('บิดา',s.fa,s.fao,s.fat)}${par('มารดา',s.mo,s.moo,s.mot)}${par('ผู้ปกครอง'+(s.grl?' ('+s.grl+')':''),s.gn,'',s.gn?s.gt:'')}</table>${L(['เบอร์ติดต่อฉุกเฉิน',s.gt||s.fat||s.mot])}</div>
+ <div><div class="sec">เอกสารหลักฐานที่ยื่น</div><div class="ck">${CK.map(([k,l])=>box(s[k],l)).join('')}</div></div>
+ <div><div class="sec">คำรับรอง และผลการพิจารณา</div><div>ข้าพเจ้าขอรับรองว่าข้อความข้างต้นเป็นความจริงทุกประการ และยินดีปฏิบัติตามระเบียบของสถาบัน</div>
+ <div class="ln rs"><b>ผลการพิจารณา</b>${box(0,'รับเข้าศึกษา')}${box(0,'ไม่รับเข้าศึกษา')}<b>หมายเหตุ</b><span style="flex:2"></span></div>
+ <div class="sg3"><div><i></i>( ........................................ )<br><b>ผู้สมัคร / ผู้ปกครอง</b><br>วันที่ ${DOTS}</div>${sb(1,'ผู้รับสมัคร',esc(thd(s.appDate))||DOTS)}${sb(2,'ผู้พิจารณา',DOTS)}</div></div></div></div>`;$('#P').classList.add('open')}
+function openCert(id){$('#P').classList.remove('open');const s=sid(id),c=s.cert||{course:'หลักสูตรตะหฺฟีซุลกุรอาน',idate:new Date().toISOString().slice(0,10),res:'ดี'},sc=c.sc||{},a=la(s);
+ openM(`<h2>🎓 ข้อมูลใบวุฒิการศึกษา</h2><div class="doc"><b>${esc(s.name)}</b> · ID ${pad(s.id)}<br><small>ดึงอัตโนมัติจากทะเบียน: ชื่อ ชื่ออิสลาม เลขบัตร วันเกิด สถานที่เกิด บิดา-มารดา วันเริ่มศึกษา รูปถ่าย</small></div>
+ <div class="two"><div><label>เลขที่ใบวุฒิ</label><input data-c="no" value="${esc(c.no)}"></div><div><label>ปีการศึกษาที่สำเร็จ</label><input data-c="ay" value="${esc(c.ay)}" placeholder="เช่น 2569"></div></div>
+ <label>หลักสูตร</label><input data-c="course" value="${esc(c.course)}">
+ <div class="two"><div><label>วันที่สำเร็จการศึกษา</label><input type="date" data-c="gdate" value="${esc(c.gdate)}"></div><div><label>วันที่ออกใบวุฒิ</label><input type="date" data-c="idate" value="${esc(c.idate)}"></div></div>
+ <label>ผลการสำเร็จการศึกษา</label><select data-c="res">${['ผ่าน','ดี','ดีมาก','ดีเยี่ยม'].map(x=>`<option ${c.res==x?'selected':''}>${x}</option>`).join('')}</select>
+ <h2>📊 คะแนนสะสม</h2>${CS.map(([t,rows])=>`<div class="card" style="box-shadow:none"><b>${t}</b><div class="two" style="margin-top:6px">${rows.map(([k,l])=>`<div><label>${l}</label><input data-sc="${k}" value="${esc(sc[k])}" ${k=='juz'&&(a.e2||a.e1)?'placeholder="'+esc(a.e2||a.e1)+'"':''}></div>`).join('')}</div></div>`).join('')}
+ <label>หมายเหตุ</label><input data-c="remark" value="${esc(c.remark)}">
+ <div class="bar"><button class="btn p" onclick="saveCert('${id}',1)">💾 บันทึกและดูตัวอย่าง</button><button class="btn" onclick="saveCert('${id}',0)">บันทึก</button><button class="btn g" onclick="closeM()">ปิด</button></div>`)}
+function saveCert(id,pv){const s=sid(id),c={sc:{}};document.querySelectorAll('#sh [data-c]').forEach(e=>c[e.dataset.c]=e.value);document.querySelectorAll('#sh [data-sc]').forEach(e=>c.sc[e.dataset.sc]=e.value);s.cert=c;save();closeM();say('บันทึกข้อมูลใบวุฒิแล้ว 🎓');pv?printCert(id):render()}
+function openRc(id){$('#P').classList.remove('open');const s=sid(id),r=s.rc||{idate:new Date().toISOString().slice(0,10)};
+ const ps=['ใช้เป็นหลักฐานประกอบการขอรับทุนการศึกษา','ใช้เป็นหลักฐานประกอบการสมัครเรียนต่อ','ใช้เป็นหลักฐานประกอบการติดต่อราชการ','ใช้เป็นหลักฐานประกอบการขอหนังสือเดินทาง / วีซ่า','ใช้เป็นหลักฐานประกอบสิทธิสวัสดิการของผู้ปกครอง'];
+ openM(`<h2>📜 ข้อมูลใบรับรองการเป็นนักเรียน</h2><div class="doc"><b>${esc(s.name)}</b> · ID ${pad(s.id)}<br><small>ดึงจากทะเบียนอัตโนมัติ: ชื่อ ชื่ออิสลาม เลขบัตร วันเกิด บิดา-มารดา ชั้น ห้อง วันเริ่มศึกษา รูปถ่าย</small></div>
+ <div class="two"><div><label>เลขที่ใบรับรอง</label><input data-r="no" value="${esc(r.no)}"></div><div><label>ปีการศึกษา</label><input data-r="ay" value="${esc(r.ay)}" placeholder="เช่น 2569"></div></div>
+ <label>วันที่ออกใบรับรอง</label><input type="date" data-r="idate" value="${esc(r.idate)}">
+ <label>ออกให้เพื่อ (พิมพ์เองหรือเลือกจากรายการ)</label><input data-r="purpose" list="rcps" value="${esc(r.purpose)}" placeholder="เช่น ใช้เป็นหลักฐานประกอบการขอรับทุนการศึกษา"><datalist id="rcps">${ps.map(x=>`<option value="${x}">`).join('')}</datalist>
+ <label>หมายเหตุ (ถ้ามี เช่น ความประพฤติ)</label><input data-r="remark" value="${esc(r.remark)}">
+ <div class="bar stk"><button class="btn p" onclick="saveRc('${id}',1)">💾 บันทึกและดูตัวอย่าง</button><button class="btn" onclick="saveRc('${id}',0)">บันทึก</button><button class="btn g" onclick="closeM()">ปิด</button></div>`)}
+function saveRc(id,pv){const s=sid(id),r={};document.querySelectorAll('#sh [data-r]').forEach(e=>r[e.dataset.r]=e.value);s.rc=r;save();closeM();say('บันทึกข้อมูลใบรับรองแล้ว 📜');pv?printStatus(id):render()}
+async function printStatus(id){_pk='rc';window._pf=id;const s=sid(id);await loadFiles(s);if(!s.rc){if(admin)return openRc(id);return say('ยังไม่มีข้อมูลใบรับรอง (ให้ผู้ดูแลกรอกก่อน)')}
+ const r=s.rc,H=x=>esc(x)||'&nbsp;';
+ const sb=n=>{const x=si(n);return x?`<div><i>${x.sig?`<img src="${x.sig}" alt="">`:''}</i>( ${H(x.n)} )<br><b>${esc(x.p)}</b></div>`:'<div></div>'};
+ const info=[['ชื่ออิสลาม',s.isl],['รหัสประจำตัว',pad(s.id)],['เลขประจำตัวประชาชน',s.nid],['วันเกิด',(thd(s.dob)+(s.bplace?' ณ '+s.bplace:'')).trim()],['บิดา / มารดา',[s.fa,s.mo].filter(Boolean).join(' / ')]];
+ const ay=r.ay||(r.idate?new Date(r.idate).getFullYear()+543:'');
+ closeM();$('#P').innerHTML=tbar()+`<div class="a4 cert"><div class="fr">
+ <div style="text-align:center"><div class="lg2">${S.logo?`<img src="${S.logo}" alt="">`:'โลโก้<br>สถาบัน'}</div><b style="font-size:20px">${H(S.sn||DEFSN)}</b><div style="font-size:13px;color:#555">${esc(S.sa)}</div><div class="t1">ใบรับรองการเป็นนักเรียน</div><div class="en">CERTIFICATE OF STUDENT STATUS</div><div style="text-align:right;font-size:13px">เลขที่ ${H(r.no)}</div></div>
+ <div style="display:flex;gap:16px;align-items:flex-start"><div class="ph" style="margin:0">${s.photo?`<img src="${s.photo}" alt="">`:'รูปถ่าย'}</div><div style="flex:1"><div style="text-align:center">ขอรับรองว่า</div><div class="cname">${H(s.name)}</div><div class="cinfo">${info.map(([l,v])=>`<b>${l}</b><span>${H(v)}</span>`).join('')}</div></div></div>
+ <div style="text-align:justify;text-indent:12mm">${s.out?'เคยเป็น':'เป็น'}นักเรียนของ${esc(S.sn||DEFSN)} ${s.out?'':'ปัจจุบันกำลังศึกษาอยู่'}${s.cl?' ชั้น '+esc(s.cl):''}${s.hr?' ห้องฮาฟิส '+esc(s.hr):''}${ay?' ปีการศึกษา '+esc(ay):''} เข้าศึกษาเมื่อวันที่ ${esc(thd(s.enroll))||'........'}${s.enroll?' (เรียนมา '+span(s.enroll)+')':''}${r.remark?' '+esc(r.remark):''}</div>
+ <div style="text-align:justify;text-indent:12mm">ใบรับรองฉบับนี้ออกให้เพื่อ${esc(r.purpose)||'........................................................'}</div>
+ <div style="text-align:center">ให้ไว้ ณ วันที่ ${esc(thd(r.idate))||DOTS}</div>
+ <div class="sg3">${si(2)?sb(1):'<div></div>'}<div class="seal">ตราประทับ<br>สถาบัน</div>${si(2)?sb(2):sb(1)}</div>
+ <div style="text-align:center;color:#888;font-size:11px">ใบรับรองฉบับนี้ไม่มีผลหากไม่มีลายเซ็นและตราประทับของสถาบัน</div></div></div>`;$('#P').classList.add('open')}
+function freeId(z){const [lo,hi]=z=='b'?[1,110]:[111,120];for(let i=lo;i<=hi;i++)if(!byId(i)&&!S.students.some(s=>!s.out&&s.id==i))return i;return nextEm()}
+const nmk=x=>String(x||'').replace(/\s+/g,'').toLowerCase();
+async function importMain(){
+ if(!DB)return say('ยังไม่ได้เชื่อมต่อฐานข้อมูล');
+ say('กำลังอ่านรายชื่อจากแอพเช็คงาน…');let st,cf;
+ try{st=(await DB.collection('students').get()).docs.map(d=>d.data());const c=await DB.doc('cfg/main').get();cf=c.exists?c.data():{}}catch(e){return say('อ่านข้อมูลแอพเช็คงานไม่ได้ (ต้องเป็นผู้ดูแลระบบ)')}
+ const rooms={};(cf.rooms||[]).forEach(r=>rooms[r.id]=r.name);
+ window._mst=st.filter(m=>m&&m.name).map(m=>({id:m.id,name:m.name,room:rooms[m.roomId]||'',z:m.avatar=='boy'?'b':'p'}));
+ const fresh=_mst.filter(m=>!S.students.some(s=>s.mainId==m.id||nmk(s.name)==nmk(m.name)));
+ const linked=S.students.filter(s=>_mst.some(m=>m.id==s.mainId||nmk(m.name)==nmk(s.name))).length;
+ openM(`<h2>🔗 ดึงรายชื่อจากแอพเช็คงาน</h2><p class="hint">อ่านรายชื่อนักเรียนจากแอพเช็คงาน แล้วสร้างเป็นนักเรียนใน ABDY พร้อมรหัสประจำตัวว่างตัวแรก (เลือกโซนให้ถูกก่อนกดนำเข้า) ชั้นสามัญใส่ให้เมื่อชื่อห้องตรงกับห้องใน ABDY</p>
+ <div class="card" style="box-shadow:none"><b>ยังไม่มีใน ABDY (${fresh.length} คน)</b>${fresh.map((m,i)=>`<div class="lr"><input type="checkbox" id="im${i}" checked style="width:auto;margin:0"><span><b>${esc(m.name)}</b><br><small style="color:var(--mut)">ห้องในแอพเช็คงาน: ${esc(m.room)||'-'}</small></span><select id="imz${i}" style="width:auto;margin:0"><option value="b" ${m.z=='b'?'selected':''}>ชาย</option><option value="p" ${m.z=='p'?'selected':''}>หญิง</option></select></div>`).join('')||emp('ทุกคนอยู่ใน ABDY แล้ว')}</div>
+ <div class="card" style="box-shadow:none"><b>เชื่อมกันแล้ว / ชื่อตรงกัน (${linked} คน)</b><p class="hint">กดอัปเดตเพื่อผูกรายชื่อสองแอพเข้าด้วยกัน และปรับชั้นสามัญให้ตรงกับห้องในแอพเช็คงาน (ห้องที่ชื่อไม่ตรงจะไม่ถูกแก้)</p><button class="btn" onclick="syncMain()">🔄 อัปเดตการเชื่อมและชั้นเรียน</button></div>
+ <div class="bar stk">${fresh.length?`<button class="btn p" onclick="doImport(${fresh.length})">⬇️ นำเข้าที่เลือก</button>`:''}<button class="btn g" onclick="closeM()">ปิด</button></div>`);
+ window._mfresh=fresh}
+async function doImport(n){let c=0;const d=new Date().toISOString().slice(0,10);
+ for(let i=0;i<n;i++){const e=$('#im'+i);if(!e||!e.checked)continue;const m=_mfresh[i],z=$('#imz'+i).value;
+  S.students.push({sid:'s'+Date.now()+'_'+i,id:freeId(z),z,name:m.name,isl:'',cl:S.reg.some(r=>r.n==m.room)?m.room:'',mainId:m.id,nat:'ไทย',rel:'อิสลาม',ah:[{y:'พ.ศ. 2569'}],appDate:d});c++}
+ await save();closeM();render();say('นำเข้า '+c+' คนแล้ว ✨ ไปเติมข้อมูลที่เหลือได้ที่หน้าประวัติ')}
+async function syncMain(){let l=0,u=0;S.students.forEach(s=>{const m=_mst.find(x=>x.id==s.mainId)||_mst.find(x=>nmk(x.name)==nmk(s.name));if(!m)return;if(s.mainId!=m.id){s.mainId=m.id;l++}if(!s.out&&m.room&&s.cl!=m.room&&S.reg.some(r=>r.n==m.room)){s.cl=m.room;u++}});await save();closeM();render();say('เชื่อมใหม่ '+l+' คน · ปรับชั้น '+u+' คน')}
+async function printCert(id){_pk='cert';window._pf=id;const s=sid(id);await loadFiles(s);if(!s.cert){if(admin)return openCert(id);return say('ยังไม่มีข้อมูลใบวุฒิ (ให้ผู้ดูแลกรอกก่อน)')}
+ const c=s.cert,sc=c.sc||{},H=x=>esc(x)||'&nbsp;';
+ const box=([t,rows])=>`<div class="bx"><h4>${t}</h4>${rows.map(([k,l])=>`<div class="r"><span>${l}</span><span>${H(sc[k])}</span></div>`).join('')}</div>`;
+ const sb=n=>{const x=si(n);return x?`<div><i>${x.sig?`<img src="${x.sig}" alt="">`:''}</i>( ${H(x.n)} )<br><b>${esc(x.p)}</b></div>`:'<div></div>'};
+ const info=[['ชื่ออิสลาม',s.isl],['รหัสประจำตัว',pad(s.id)],['เลขประจำตัวประชาชน',s.nid],['วันเกิด',(thd(s.dob)+(s.bplace?' ณ '+s.bplace:'')).trim()],['บิดา / มารดา',[s.fa,s.mo].filter(Boolean).join(' / ')]];
+ closeM();$('#P').innerHTML=tbar()+`<div class="a4 cert"><div class="fr">
+ <div style="text-align:center"><div class="lg2">${S.logo?`<img src="${S.logo}" alt="">`:'โลโก้<br>สถาบัน'}</div><b style="font-size:20px">${H(S.sn||DEFSN)}</b><div style="font-size:13px;color:#555">${esc(S.sa)}</div><div class="t1">ใบวุฒิการศึกษา</div><div class="en">CERTIFICATE OF GRADUATION</div><div style="text-align:right;font-size:13px">เลขที่ ${H(c.no)}</div></div>
+ <div style="display:flex;gap:16px;align-items:flex-start"><div class="ph" style="margin:0">${s.photo?`<img src="${s.photo}" alt="">`:'รูปถ่าย'}</div><div style="flex:1"><div style="text-align:center">ขอรับรองว่า</div><div class="cname">${H(s.name)}</div><div class="cinfo">${info.map(([l,v])=>`<b>${l}</b><span>${H(v)}</span>`).join('')}</div></div></div>
+ <div style="text-align:justify;text-indent:12mm">ได้เข้าศึกษาที่${esc(S.sn||DEFSN)} เมื่อวันที่ ${esc(thd(s.enroll))||'........'} และได้สำเร็จการศึกษา${esc(c.course)}${c.ay?' ปีการศึกษา '+esc(c.ay):''} เมื่อวันที่ ${esc(thd(c.gdate))||'........'} รวมระยะเวลาศึกษา ${s.enroll?span(s.enroll,c.gdate||null):'........'} ผลการสำเร็จการศึกษา <b>${esc(c.res)}</b>${c.remark?' ('+esc(c.remark)+')':''}</div>
+ <div><div class="sec" style="text-align:center;border-left:0">ตารางคะแนนสะสม</div><div class="cgrid">${box(CS[0])}${box(CS[1])}${box(CS[2])}${box(CS[3])}</div></div>
+ <div style="text-align:center">ให้ไว้ ณ วันที่ ${esc(thd(c.idate))||DOTS}</div>
+ <div class="sg3">${si(2)?sb(1):'<div></div>'}<div class="seal">ตราประทับ<br>สถาบัน</div>${si(2)?sb(2):sb(1)}</div>
+ <div style="text-align:center;color:#888;font-size:11px">ใบวุฒิฉบับนี้ไม่มีผลหากไม่มีลายเซ็นและตราประทับของสถาบัน</div></div></div>`;$('#P').classList.add('open')}
+/* boot */
+async function initCloud(){if(window._ic)return;window._ic=1;try{DB=window.fbDB;if(!DB)return;
+let first=1;DB.doc('abdy_meta/settings').onSnapshot(r=>{if(r.exists){const m=JSON.parse(JSON.stringify(r.data()));S.hifz=m.hifz||S.hifz;S.reg=m.reg||S.reg;S.logo=m.logo||'';S.ph=m.ph||'';S.sn=m.sn||'';S.sa=m.sa||'';S.rg=m.rg||'';S.sigs=m.sigs||S.sigs;S.si1=m.si1;S.si2=m.si2;S.sel=m.sel||{};metaLast=JSON.stringify({hifz:S.hifz,reg:S.reg,logo:S.logo||'',ph:S.ph||'',sn:S.sn||'',sa:S.sa||'',rg:S.rg||'',sigs:S.sigs||null,si1:S.si1==null?null:S.si1,si2:S.si2==null?null:S.si2,sel:S.sel||null});idbSave();vL();render()}},()=>{});
+DB.collection('abdy_students').onSnapshot(snap=>{const cl=snap.docs.map(d=>d.data());if(first&&!cl.length&&S.students.length){first=0;ready=1;save();return}first=0;ready=1;const prev={};S.students.forEach(s=>prev[s.sid]=s);S.students=cl.map(c=>{const x=JSON.parse(JSON.stringify(c)),p=prev[x.sid];for(const k of['d1','d2'])if(x[k]&&p&&p[k]&&p[k].data)x[k].data=p[k].data;last[x.sid]=JSON.stringify(strip(x));return x});idbSave();render()},()=>say('เชื่อมคลาวด์ไม่ได้'));render()}catch(e){}}
+vL();
+window.onAbdyAuth=(u,role)=>{
+  if(u&&role==='admin'){admin=true;$('#L').style.display='none';initCloud();render()}
+  else if(u){$('#L').style.display='flex';vL('🔒 ข้อมูลส่วนนี้ดูได้เฉพาะผู้ดูแลระบบ')}
+  else{$('#L').style.display='flex';vL('กรุณาเข้าสู่ระบบในแอพเช็คงาน ABDIA ก่อน แล้วเปิดหน้านี้อีกครั้ง<br><br><a class="btn p" href="./" target="_top" style="display:inline-block;text-decoration:none">ไปที่แอพเช็คงาน</a>')}
+};
+</script></body></html>
